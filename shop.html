@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.L Verdantix - Buy Medicinal & Herbal Plants Online | Safe Home Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7f5;
+            color: #e3e9ea;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #4a7f5f 0%, #68ab77 100%);
+            color: rgb(27, 25, 25);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(234, 227, 227, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: #1e5a2e;
+            padding: 8px 0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .header-main {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #a8e6a3;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #222322;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(255,255,255,0.1);
+            padding: 12px 5%;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a8e6a3;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #2d7a3e;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero-cta {
+            background: #2d7a3e;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover {
+            background: #1e5a2e;
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-category {
+            color: #2d7a3e;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3436;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #636e72;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2d7a3e;
+            margin-bottom: 12px;
+        }
+
+        .product-price span {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #2d7a3e;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #1e5a2e;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 0;
+            border-radius: 12px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Cart Modal */
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #2d7a3e;
+            font-weight: bold;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 2px solid #eee;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2d7a3e;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #2d7a3e;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Checkout Form */
+        .checkout-form {
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .form-section h3 {
+            margin-bottom: 15px;
+            color: #2d7a3e;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .payment-option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option.selected {
+            border-color: #2d7a3e;
+            background: #e8f5e9;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            background: #2d7a3e;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Order Tracking */
+        .tracking-container {
+            padding: 30px;
+        }
+
+        .tracking-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tracking-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .track-btn {
+            background: #2d7a3e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .order-status {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .status-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .status-step {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .status-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .status-step::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .status-step.completed::before {
+            background: #2d7a3e;
+        }
+
+        .status-step.active::before {
+            background: #ffa500;
+            box-shadow: 0 0 0 4px rgba(255,165,0,0.2);
+        }
+
+        .status-step::after {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 16px;
+            width: 2px;
+            height: calc(100% - 16px);
+            background: #ddd;
+        }
+
+        .status-step:last-child::after {
+            display: none;
+        }
+
+        .status-step.completed::after {
+            background: #2d7a3e;
+        }
+
+        .cancel-order-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* My Orders */
+        .orders-list {
+            padding: 20px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-id {
+            font-weight: bold;
+        }
+
+        .order-status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .order-status-badge.delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-status-badge.processing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .order-status-badge.shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e5a2e;
+            color: white;
+            padding: 40px 5%;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #a8e6a3;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                margin: 0;
+                max-width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            ✨ Free Delivery on Orders Above ₹499 | Cash on Delivery Available
+        </div>
+        <div class="header-main">
+            <div class="logo">
+                🌿 <span>B.L</span> Verdantix
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for plants, seeds, pots..." id="searchInput">
+                <button onclick="searchProducts()">Search</button>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="showMyOrders()">
+                    📦 My Orders
+                </button>
+                <button class="icon-btn" onclick="showTrackOrder()">
+                    🚚 Track Order
+                </button>
+                <button class="icon-btn" onclick="showCart()">
+                    🛒 Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+        <nav>
+            <a href="#" onclick="filterByCategory('all')">All Plants</a>
+            <a href="#" onclick="filterByCategory('XL-Plants')">XL-Plants</a>
+            <a href="#" onclick="filterByCategory('Flowering')">Flowering Plants</a>
+            <a href="#" onclick="filterByCategory('indoor')">Indoor Plants</a>
+            <a href="#" onclick="filterByCategory('Combo Pack')">Combo Pack</a>
+            <a href="#" onclick="filterByCategory('Gifting Pack')">Gifting Pack</a>
+            <a href="#" onclick="filterByCategory('Garden Decor')">Garden Decor</a>
+            <a href="#" onclick="filterByCategory('seeds')">Seeds</a>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="hero">
+        <h1>🌱 Welcome to B.L Verdantix</h1>
+        <p>India's Best Online Plant Nursery - Flowering, Herbal & Decorative Plants Delivered to Your Doorstep</p>
+        <button class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+            Shop Now
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="all">All Categories</option>
+                        <option value="XL-Plants">XL-Plants</option>
+                        <option value="Flowering">Flowering Plants</option>
+                        <option value="Indoor">Indoor Plants</option>
+                        <option value="Combo Pack">Combo Pack</option>
+                        <option value="Gifting Pack">Gifting Pack</option>
+                        <option value="Garden Decor">Garden Decor</option>
+                        <option value="Seeds">Seeds</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Price Range:</label>
+                    <select id="priceFilter" onchange="applyFilters()">
+                        <option value="all">All Prices</option>
+                        <option value="0-200">Under ₹200</option>
+                        <option value="200-700">₹200 - ₹700</option>
+                        <option value="700-1500">₹700 - ₹1500</option>
+                        <option value="1500+">Above ₹1500</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort By:</label>
+                    <select id="sortFilter" onchange="applyFilters()">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products" class="products-grid"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('cartModal')">&times;</button>
+            <h2 style="padding: 20px; border-bottom: 2px solid #eee;">Shopping Cart</h2>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Charges:</span>
+                    <span id="delivery">₹0</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total:</span>
+                    <span id="total">₹0</span>
+                </div>
+                <button class="checkout-btn" onclick="showCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+            <h2 style="padding: 20px; border-bottom: 2px solid #eee;">Checkout</h2>
+            <div class="checkout-form">
+                <form id="checkoutForm" onsubmit="placeOrder(event)">
+                    <div class="form-section">
+                        <h3>Delivery Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" required pattern="[0-9]{10}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Address *</label>
+                            <textarea required rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State *</label>
+                                <select required>
+                                    <option value="">Select State</option>
+                                    <option>Andhra Pradesh</option>
+                                    <option>Delhi</option>
+                                    <option>Gujarat</option>
+                                    <option>Karnataka</option>
+                                    <option>Kerala</option>
+                                    <option>Maharashtra</option>
+                                    <option>Punjab</option>
+                                    <option>Rajasthan</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>West Bengal</option>
+                                    <option>Uttarakhand</option>
+                                    <option>Haryana</option>
+                                    <option>Chhattisgarh</option>
+                                    <option>Jharkhand</option>
+                                    <option>Odisha</option>
+                                    <option>Assam</option>
+                                    <option>Chandigarh</option>
+                                    <option>Goa</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Jammu & Kashmir</option>
+                                    <option>Manipur</option>
+                                    <option>Meghalaya</option>
+                                    <option>Mizoram</option>
+                                    <option>Nagaland</option>
+                                    <option>Puducherry</option>
+                                    <option>Tripura</option>
+                                    <option>Arunachal Pradesh</option>
+                                    <option>Bihar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>PIN Code *</label>
+                            <input type="text" required pattern="[0-9]{6}">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-option selected" onclick="selectPayment(this, 'cod')">
+                                💵 Cash on Delivery
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'card')">
+                                💳 Credit/Debit Card
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'upi')">
+                                📱 UPI
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'netbanking')">
+                                🏦 Net Banking
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'wallet')">
+                                👛 Wallet
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Order Total:</span>
+                            <span id="checkoutTotal" class="summary-total">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="place-order-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div id="trackModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('trackModal')">&times;</button>
+            <h2 style="padding: 20px; border-bottom: 2px solid #eee;">Track Your Order</h2>
+            <div class="tracking-container">
+                <div class="tracking-input">
+                    <input type="text" id="trackingId" placeholder="Enter Order ID (e.g., ORD123456)">
+                    <button class="track-btn" onclick="trackOrder()">Track</button>
+                </div>
+                <div id="trackingResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="ordersModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('ordersModal')">&times;</button>
+            <h2 style="padding: 20px; border-bottom: 2px solid #eee;">My Orders</h2>
+            <div class="orders-list" id="ordersList"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About B.L Verdantix</h3>
+                <p>India's most trusted online plant nursery. We deliver healthy, high-quality medicinal and herbal plants across India.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Plant Care Guide</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📞 +91 98765 43210</li>
+                    <li>📧 info@blverdantix.com</li>
+                    <li>📍 Pan India Delivery</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 B.L Verdantix. All Rights Reserved. | Delivering Green Joy Across India 🌿</p>
+        </div>
+    </footer>
+
+    <script>
+        // Plant Database (100+ products)
+        const plantsDatabase = [
+            // XL-Plants
+            {id: 1, name: "Monstera Deliciosa", category: "XL-Plants", price: 1999, originalPrice: 1799, image: "https://img.sanishtech.com/u/c6334851570a738e487380a6abbb49cc.jpeg", description: "Large tropical plant with unique split leaves"},
+            {id: 2, name: "Sansevieria Laurentii", category: "XL-Plants", price: 1899, originalPrice: 1699, image: "https://img.sanishtech.com/u/9c9d38474e4b33188015c10b27f73e8e.jpeg", description: "Air-purifying snake plant with yellow edges"},
+            {id: 3, name: "Peace Lily Large ", category: "XL-Plants", price: 1349, originalPrice: 1599, image: "https://img.sanishtech.com/u/c320d893358f27aa0fa79c01175991cf.jpeg", description: "Elegant flowering plant that thrives in low light"},
+            {id: 4, name: "ZZ-Plant", category: "XL-Plants", price: 2599, originalPrice: 3049, image: "https://img.sanishtech.com/u/ac54d1239def5f1ad5c9421e0feb725b.jpeg", description: "Low-maintenance plant with glossy leaves"},
+            {id: 5, name: "Areca Palm", category: "XL-Plants", price: 1699, originalPrice: 1999, image: "https://img.sanishtech.com/u/9390b5163c834502cf42da470b7a0169.jpeg", description: "Tropical palm that purifies indoor air"},
+            {id: 6, name: "Aglaonema Strips", category: "XL-Plants", price: 2399, originalPrice: 2799, image: "https://img.sanishtech.com/u/fca01535a450e17dd73114d144376b9b.jpeg", description: "Immunity booster plant"},
+            {id: 7, name: "Aglaonema Dove", category: "XL-Plants", price: 2399, originalPrice: 2599, image: "https://img.sanishtech.com/u/0f00ec0b292e49117da4592087d29dbf.jpeg", description: "Natural sugar substitute"},
+            {id: 8, name: "Bird of Paradise Orange plant", category: "XL-Plants", price: 2999, originalPrice: 3299, image: "https://img.sanishtech.com/u/94f1c90eb3690c5aa60653a0748e994c.jpeg", description: "Tropical plant with vibrant orange flowers"},
+            {id: 9, name: "Thuja Plant", category: "XL-Plants", price: 1899, originalPrice: 2199, image: "https://img.sanishtech.com/u/f7aa6bc51285e80d52a240e91796f81e.jpeg", description: "Fragrant evergreen shrub"},
+            {id: 10, name: "The china doll", category: "XL-Plants", price: 2349, originalPrice: 2799, image: "https://img.sanishtech.com/u/588b0b7bf786aad2494abccec1712b09.jpeg", description: "Compact plant with glossy leaves"},
+
+            // Flowering Plants
+            {id: 11, name: "Peace Lily small", category: "flowering", price: 1799, originalPrice: 2199, image: "https://img.sanishtech.com/u/dfcad373c0c09e8994aeb365e0b80792.jpeg", description: "Elegant flowering plant that thrives in low light"},
+            {id: 12, name: "Anthurium livium", category: "flowering", price: 1099, originalPrice: 1299, image: "https://img.sanishtech.com/u/194d211403f724a10fe203b5cb208e30.jpeg", description: "Tropical plant with glossy leaves and bright flowers"},
+            {id: 13, name: "Anthurium Red", category: "flowering", price: 499, originalPrice: 799, image: "https://img.sanishtech.com/u/5ef2fe31a7d37b6996996b555611891a.jpeg", description: "Vibrant red flowering plant"},
+            {id: 14, name: "Bird of Paradise", category: "flowering", price: 499, originalPrice: 799, image: "https://img.sanishtech.com/u/f69f2be3f99e76667b1169bca7cf9ef9.jpeg", description: "Tropical plant with large, colorful leaves"},
+            {id: 15, name: "Aglaonema Snow White Plant", category: "flowering", price: 1099, originalPrice: 1499, image: "https://img.sanishtech.com/u/56e65a2cddce8ba47aff9ec9a03e123f.jpeg", description: "Air-purifying plant with variegated leaves"},
+            {id: 16, name: "Poinsettia Pink Plant", category: "flowering", price: 1399, originalPrice: 1599, image: "https://img.sanishtech.com/u/5a8097e4b459fb1d1c1dce80fd4f5b9c.jpeg", description: "Festive pink flowering plant"},
+            {id: 17, name: "Christmas cactus", category: "flowering", price: 299, originalPrice: 349, image: "https://img.sanishtech.com/u/a72bb2ba93dc09a0e642f11da79923e7.jpeg", description: "Festive flowering cactus"},
+            {id: 18, name: "Kalanchoe Yellow plant", category: "flowering", price: 449, originalPrice: 499, image: "https://img.sanishtech.com/u/27e24fd7684f0c15db722e58bd965095.jpeg", description: "Bright yellow flowering succulent"},
+            {id: 19, name: "Aechmee fasciatta", category: "flowering", price: 1099, originalPrice: 1299, image:"https://img.sanishtech.com/u/5fa38fc6680ff1538e0af626ca8e3ad4.jpeg" , description: "Tropical plant with striking pink flowers"},
+            {id: 20, name: "Money Plant", category: "flowering", price: 209, originalPrice: 259, image: "https://img.sanishtech.com/u/b3edadd2998defed74e9a491479846b3.jpeg", description: "Lucky air purifying plant"},
+
+            // Indoor Plants
+            {id: 21, name: "Money Plant", category: "indoor", price: 199, originalPrice: 229, image: "https://img.sanishtech.com/u/a436f55017b043d7d43bf2b6b099a057.jpeg", description: "Lucky air purifying plant"},
+            {id: 22, name: "Snake Plant", category: "indoor", price: 249, originalPrice: 299, image: "https://img.sanishtech.com/u/4d56d5c543a0d00a0c8948fe663e9a2b.jpeg", description: "Low maintenance oxygen producer"},
+            {id: 23, name: "Peace Lily", category: "indoor", price: 1329, originalPrice: 1599, image: "https://img.sanishtech.com/u/31c619df2262bb6fabb7889441d966a3.jpeg", description: "Beautiful air purifier"},
+            {id: 24, name: "Thuja Plant", category: "indoor", price: 1799, originalPrice: 2199, image: "https://img.sanishtech.com/u/66aa0f7c6a4ab71604f8fdbc71fcd2f6.jpeg", description: "Fragrant evergreen shrub"},
+            {id: 25, name: "Sansevieria Laurentii", category: "indoor", price: 2399, originalPrice: 2599, image: "https://img.sanishtech.com/u/ab497827cfe8fbc7b3509ac9fb4b6365.jpeg", description: "Air-purifying snake plant with yellow edges"},
+            {id: 26, name: "Areca Palm", category: "indoor", price: 1599, originalPrice: 1899, image: "https://img.sanishtech.com/u/2e5f1adffef864c7a19c9f6570b0d078.jpeg", description: "Tropical indoor palm"},
+            {id: 27, name: "ZZ Plant", category: "indoor", price: 2599, originalPrice: 3149, image: "https://img.sanishtech.com/u/7eae24a6a329d663091de8aa8216adff.jpeg", description: "Drought tolerant beauty"},
+            {id: 28, name: "Lucky Bamboo", category: "indoor", price: 349, originalPrice: 539, image: "https://img.sanishtech.com/u/77ad443eda459efd83c2380d77ea9f3f.jpeg", description: "Trailing vine plant"},
+            {id: 29, name: "Aglaonema", category: "indoor", price: 2299, originalPrice: 2599, image: "https://img.sanishtech.com/u/e57bba4bf4b90f4022cb6156d79c44e8.jpeg", description: "Chinese evergreen"},
+            {id: 30, name: "Philodendron", category: "indoor", price: 999, originalPrice: 1199, image:"https://img.sanishtech.com/u/40318263a739dece3d2e2dd6ede3e693.jpeg" , description:"Heart leaf plant"},
+
+            // Combo Pack
+            {id: 31, name: "Hibiscus", category: "combo", price: 249, originalPrice: 299, image: "https://img.sanishtech.com/u/5ef2fe31a7d37b6996996b555611891a.jpeg", description: "Colorful flowering shrub"},
+            {id: 32, name: "Jasmine", category: "combo", price: 279, originalPrice: 329, image: "https://img.sanishtech.com/u/f69f2be3f99e76667b1169bca7cf9ef9.jpeg", description: "Fragrant white flowers"},
+            {id: 33, name: "Bougainvillea", category: "combo", price: 329, originalPrice: 379, image: "https://img.sanishtech.com/u/8c0c7f0c8f0c8f0c8f0c8f0c8f0c8f0c.jpeg", description: "Vibrant climbing plant"},
+            {id: 34, name: "Rose Plant", category: "combo", price: 299, originalPrice: 349, image: "https://img.sanishtech.com/u/4d56d5c543a0d00a0c8948fe663e9a2b.jpeg", description: "Classic garden rose"},
+            {id: 35, name: "Marigold", category: "combo", price: 129, originalPrice: 169, image:"https://img.sanishtech.com/u/27e24fd7684f0c15db722e58bd965095.jpeg" , description:"Bright orange flowers"},
+            {id: 36, name: "Croton", category: "combo", price: 199, originalPrice: 249, image:"https://img.sanishtech.com/u/5fa38fc6680ff1538e0af626ca8e3ad4.jpeg" , description:"Colorful foliage plant"},
+            {id: 37, name: "Adenium", category: "combo", price: 449, originalPrice: 499, image:"https://img.sanishtech.com/u/a72bb2ba93dc09a0e642f11da79923e7.jpeg" , description:"Desert rose succulent"},
+            {id: 38, name: "Ixora", category: "combo", price: 219, originalPrice: 269, image: "https://img.sanishtech.com/u/1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a.jpeg", description: "Cluster flowering shrub"},
+            {id: 39, name: "Bamboo Plant", category: "combo", price: 349, originalPrice: 399, image: "https://img.sanishtech.com/u/2e5f1adffef864c7a19c9f6570b0d078.jpeg", description: "Lucky bamboo outdoor"},
+            {id: 40, name: "Ficus", category: "combo", price: 399, originalPrice: 449, image: "https://img.sanishtech.com/u/3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c.jpeg", description: "Large foliage tree"},
+
+            // Succulents
+            {id: 41, name: "Jade Plant", category: "succulents", price: 159, originalPrice: 199, image: "https://images.unsplash.com/photo-1459156212016-c812468e2115?w=400", description: "Lucky money tree"},
+            {id: 42, name: "Echeveria", category: "succulents", price: 139, originalPrice: 179, image: "https://images.unsplash.com/photo-1509937528035-ad76254b0356?w=400", description: "Rosette succulent"},
+            {id: 43, name: "Haworthia", category: "succulents", price: 169, originalPrice: 209, image: "https://images.unsplash.com/photo-1558862107-d49ef2a04d72?w=400", description: "Zebra striped succulent"},
+            {id: 44, name: "Sedum", category: "succulents", price: 129, originalPrice: 169, image: "https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=400", description: "Ground cover succulent"},
+            {id: 45, name: "Crassula", category: "succulents", price: 149, originalPrice: 189, image: "https://images.unsplash.com/photo-1459156212016-c812468e2115?w=400", description: "Compact succulent"},
+            {id: 46, name: "Kalanchoe", category: "succulents", price: 179, originalPrice: 219, image: "https://images.unsplash.com/photo-1542627088-4f3a6c793ea0?w=400", description: "Flowering succulent"},
+            {id: 47, name: "String of Pearls", category: "succulents", price: 199, originalPrice: 249, image: "https://images.unsplash.com/photo-1524836500-4013e4f8a5d0?w=400", description: "Trailing bead plant"},
+            {id: 48, name: "Lithops", category: "succulents", price: 219, originalPrice: 269, image: "https://images.unsplash.com/photo-1509937528035-ad76254b0356?w=400", description: "Living stones"},
+            {id: 49, name: "Burro's Tail", category: "succulents", price: 189, originalPrice: 229, image: "https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=400", description: "Cascading succulent"},
+            {id: 50, name: "Hens and Chicks", category: "succulents", price: 159, originalPrice: 199, image: "https://images.unsplash.com/photo-1558862107-d49ef2a04d72?w=400", description: "Sempervivum rosettes"},
+
+            // Flowering Plants
+            {id: 51, name: "Anthurium", category: "flowering", price: 399, originalPrice: 449, image: "https://images.unsplash.com/photo-1597868165956-03a6827955b1?w=400", description: "Red heart flowers"},
+            {id: 52, name: "Orchid", category: "flowering", price: 549, originalPrice: 599, image: "https://images.unsplash.com/photo-1519785129430-b2e8b5d27d6d?w=400", description: "Exotic flowering plant"},
+            {id: 53, name: "Gerbera", category: "flowering", price: 229, originalPrice: 279, image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400", description: "Daisy-like flowers"},
+            {id: 54, name: "Petunia", category: "flowering", price: 149, originalPrice: 189, image: "https://images.unsplash.com/photo-1597868165956-03a6827955b1?w=400", description: "Trumpet shaped blooms"},
+            {id: 55, name: "Sunflower", category: "flowering", price: 179, originalPrice: 219, image: "https://images.unsplash.com/photo-1597848212624-e970ad7b089c?w=400", description: "Bright yellow giant"},
+            {id: 56, name: "Dahlia", category: "flowering", price: 259, originalPrice: 309, image: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=400", description: "Pompom flowers"},
+            {id: 57, name: "Zinnia", category: "flowering", price: 139, originalPrice: 179, image: "https://images.unsplash.com/photo-1599837825821-eed7ba0c3b5e?w=400", description: "Colorful garden blooms"},
+            {id: 58, name: "Begonia", category: "flowering", price: 199, originalPrice: 249, image: "https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=400", description: "Shade loving flowers"},
+            {id: 59, name: "Chrysanthemum", category: "flowering", price: 219, originalPrice: 269, image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400", description: "Autumn blooming mums"},
+            {id: 60, name: "Carnation", category: "flowering", price: 189, originalPrice: 229, image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400", description: "Ruffled fragrant flowers"},
+
+            // Seeds
+            {id: 61, name: "Tomato Seeds", category: "seeds", price: 49, originalPrice: 79, image: "https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=400", description: "Hybrid tomato variety"},
+            {id: 62, name: "Chilli Seeds", category: "seeds", price: 59, originalPrice: 89, image: "https://images.unsplash.com/photo-1584093465478-d47eb2f47e5d?w=400", description: "Hot pepper seeds"},
+            {id: 63, name: "Spinach Seeds", category: "seeds", price: 39, originalPrice: 69, image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400", description: "Green leafy vegetable"},
+            {id: 64, name: "Cucumber Seeds", category: "seeds", price: 49, originalPrice: 79, image: "https://images.unsplash.com/photo-1589621316382-008455b857cd?w=400", description: "Crisp salad cucumber"},
+            {id: 65, name: "Radish Seeds", category: "seeds", price: 39, originalPrice: 69, image: "https://images.unsplash.com/photo-1604687943502-f1e9b0a7a3b1?w=400", description: "Fast growing root"},
+            {id: 66, name: "Carrot Seeds", category: "seeds", price: 59, originalPrice: 89, image: "https://images.unsplash.com/photo-1582515073490-39981397c445?w=400", description: "Orange root vegetable"},
+            {id: 67, name: "Brinjal Seeds", category: "seeds", price: 49, originalPrice: 79, image: "https://images.unsplash.com/photo-1587411768418-f289fcb7f1dc?w=400", description: "Eggplant variety"},
+            {id: 68, name: "Lettuce Seeds", category: "seeds", price: 69, originalPrice: 99, image: "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400", description: "Crispy salad greens"},
+            {id: 69, name: "Beetroot Seeds", category: "seeds", price: 59, originalPrice: 89, image: "https://images.unsplash.com/photo-1581321368988-54c6db9ac271?w=400", description: "Red root vegetable"},
+            {id: 70, name: "Pumpkin Seeds", category: "seeds", price: 79, originalPrice: 109, image: "https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=400", description: "Large gourd seeds"},
+
+            // Additional Medicinal Plants (71-80)
+            {id: 71, name: "Shatavari", category: "medicinal", price: 329, originalPrice: 379, image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400", description: "Women's health herb"},
+            {id: 72, name: "Triphala Plant", category: "medicinal", price: 279, originalPrice: 329, image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400", description: "Digestive wellness"},
+            {id: 73, name: "Haritaki", category: "medicinal", price: 299, originalPrice: 349, image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400", description: "Ayurvedic remedy"},
+            {id: 74, name: "Bhringraj", category: "medicinal", price: 189, originalPrice: 239, image: "https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?w=400", description: "Hair care herb"},
+            {id: 75, name: "Shankhpushpi", category: "medicinal", price: 229, originalPrice: 279, image: "https://images.unsplash.com/photo-1585320955476-5b47bb42b6e5?w=400", description: "Brain tonic plant"},
+            {id: 76, name: "Punarnava", category: "medicinal", price: 249, originalPrice: 299, image: "https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=400", description: "Rejuvenation herb"},
+            {id: 77, name: "Guggul", category: "medicinal", price: 359, originalPrice: 409, image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400", description: "Cholesterol management"},
+            {id: 78, name: "Kutki", category: "medicinal", price: 299, originalPrice: 349, image: "https://images.unsplash.com/photo-1592150621744-aca64f48394a?w=400", description: "Liver health herb"},
+            {id: 79, name: "Safed Musli", category: "medicinal", price: 389, originalPrice: 439, image: "https://images.unsplash.com/photo-1509937528035-ad76254b0356?w=400", description: "Vitality booster"},
+            {id: 80, name: "Vidanga", category: "medicinal", price: 259, originalPrice: 309, image: "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400", description: "Digestive herb"},
+
+            // Additional Herbal Plants (81-90)
+            {id: 81, name: "Fenugreek", category: "herbal", price: 109, originalPrice: 149, image: "https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?w=400", description: "Methi leaves"},
+            {id: 82, name: "Fennel", category: "herbal", price: 119, originalPrice: 159, image: "https://images.unsplash.com/photo-1592324815007-c53e8b8e3bb5?w=400", description: "Saunf plant"},
+            {id: 83, name: "Dill", category: "herbal", price: 139, originalPrice: 179, image: "https://images.unsplash.com/photo-1598511726623-d2e9996892f0?w=400", description: "Aromatic herb"},
+            {id: 84, name: "Marjoram", category: "herbal", price: 179, originalPrice: 219, image: "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=400", description: "Sweet oregano"},
+            {id: 85, name: "Lavender", category: "herbal", price: 249, originalPrice: 299, image: "https://images.unsplash.com/photo-1583160373321-42d5c87fc06c?w=400", description: "Fragrant purple flowers"},
+            {id: 86, name: "Chamomile", category: "herbal", price: 199, originalPrice: 249, image: "https://images.unsplash.com/photo-1601098577462-47dc7c16a219?w=400", description: "Calming tea herb"},
+            {id: 87, name: "Lemon Balm", category: "herbal", price: 169, originalPrice: 209, image: "https://images.unsplash.com/photo-1593113646137-86c27ffc0df4?w=400", description: "Citrus scented herb"},
+            {id: 88, name: "Catnip", category: "herbal", price: 149, originalPrice: 189, image: "https://images.unsplash.com/photo-1629740067881-d36e799c6e66?w=400", description: "Cat favorite herb"},
+            {id: 89, name: "Bay Leaf Plant", category: "herbal", price: 229, originalPrice: 279, image: "https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?w=400", description: "Tej patta plant"},
+            {id: 90, name: "Tarragon", category: "herbal", price: 189, originalPrice: 239, image: "https://images.unsplash.com/photo-1585320955476-5b47bb42b6e5?w=400", description: "French cooking herb"},
+
+            // Additional Indoor Plants (91-100)
+            {id: 91, name: "Monstera", category: "indoor", price: 449, originalPrice: 499, image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=400", description: "Swiss cheese plant"},
+            {id: 92, name: "Calathea", category: "indoor", price: 329, originalPrice: 379, image: "https://images.unsplash.com/photo-1593482892540-73c9186d76d5?w=400", description: "Prayer plant"},
+            {id: 93, name: "Fern", category: "indoor", price: 259, originalPrice: 309, image: "https://images.unsplash.com/photo-1583881843752-0d5d2d95f144?w=400", description: "Boston fern"},
+            {id: 94, name: "Dracaena", category: "indoor", price: 379, originalPrice: 429, image: "https://images.unsplash.com/photo-1572688484281-e2a9a5e3c3c3?w=400", description: "Dragon tree"},
+            {id: 95, name: "Syngonium", category: "indoor", price: 219, originalPrice: 269, image: "https://images.unsplash.com/photo-1509222796416-4b76d9df6239?w=400", description: "Arrowhead plant"},
+            {id: 96, name: "Dieffenbachia", category: "indoor", price: 289, originalPrice: 339, image: "https://images.unsplash.com/photo-1565008576549-57569a49371d?w=400", description: "Dumb cane"},
+            {id: 97, name: "Schefflera", category: "indoor", price: 349, originalPrice: 399, image: "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?w=400", description: "Umbrella plant"},
+            {id: 98, name: "Peperomia", category: "indoor", price: 199, originalPrice: 249, image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=400", description: "Radiator plant"},
+            {id: 99, name: "Croton Indoor", category: "indoor", price: 269, originalPrice: 319, image: "https://images.unsplash.com/photo-1608626380485-cdd3ba4c0e91?w=400", description: "Colorful indoor variety"},
+            {id: 100, name: "Lucky Bamboo", category: "indoor", price: 299, originalPrice: 349, image: "https://images.unsplash.com/photo-1610651773326-c087a28b5838?w=400", description: "Feng shui plant"},
+
+            // Extra plants (101-110)
+            {id: 101, name: "Cactus Mix", category: "succulents", price: 179, originalPrice: 229, image: "https://images.unsplash.com/photo-1509937528035-ad76254b0356?w=400", description: "Desert plant collection"},
+            {id: 102, name: "Gardenia", category: "flowering", price: 329, originalPrice: 379, image: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=400", description: "Fragrant white blooms"},
+            {id: 103, name: "Plumeria", category: "outdoor", price: 449, originalPrice: 499, image: "https://images.unsplash.com/photo-1597868165956-03a6827955b1?w=400", description: "Temple flower"},
+            {id: 104, name: "Pomegranate", category: "outdoor", price: 499, originalPrice: 549, image: "https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=400", description: "Fruit bearing plant"},
+            {id: 105, name: "Lemon Plant", category: "outdoor", price: 549, originalPrice: 599, image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400", description: "Citrus tree"},
+            {id: 106, name: "Guava Plant", category: "outdoor", price: 479, originalPrice: 529, image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400", description: "Tropical fruit"},
+            {id: 107, name: "Papaya Seeds", category: "seeds", price: 89, originalPrice: 119, image: "https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=400", description: "Fast growing fruit"},
+            {id: 108, name: "Mango Seeds", category: "seeds", price: 99, originalPrice: 129, image: "https://images.unsplash.com/photo-1582515073490-39981397c445?w=400", description: "King of fruits"},
+            {id: 109, name: "Strawberry Plant", category: "outdoor", price: 279, originalPrice: 329, image: "https://images.unsplash.com/photo-1597848212624-e970ad7b089c?w=400", description: "Berry bearing plant"},
+            {id: 110, name: "Grape Vine", category: "outdoor", price: 599, originalPrice: 649, image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400", description: "Climbing fruit vine"}
+        ];
+
+        let cart = [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let filteredProducts = [...plantsDatabase];
+        let selectedPaymentMethod = 'cod';
+
+        // Initialize
+        window.onload = function() {
+            displayProducts(plantsDatabase);
+            updateCartCount();
+        };
+
+        // Display Products
+        function displayProducts(products) {
+            const grid = document.getElementById('products');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-price">
+                            ₹${product.price}
+                            <span>₹${product.originalPrice}</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(event, ${product.id})">
+                            Add to Cart 🛒
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // View Product (placeholder for detail view)
+        function viewProduct(id) {
+            // Can add product detail modal here
+            console.log('View product:', id);
+        }
+
+        // Add to Cart
+        function addToCart(event, productId) {
+            event.stopPropagation();
+            const product = plantsDatabase.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartCount();
+            alert(`${product.name} added to cart! 🌿`);
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Show Cart
+        function showCart() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="padding: 40px; text-align: center; color: #999;">Your cart is empty 🛒</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price}</div>
+                        </div>
+                        <div class="quantity-control">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `).join('');
+            }
+            
+            updateCartSummary();
+            modal.classList.add('active');
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                showCart();
+                updateCartCount();
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            showCart();
+            updateCartCount();
+        }
+
+        // Update Cart Summary
+        function updateCartSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const delivery = subtotal >= 499 ? 0 : 50;
+            const total = subtotal + delivery;
+            
+            document.getElementById('subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('delivery').textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
+            document.getElementById('total').textContent = `₹${total}`;
+        }
+
+        // Show Checkout
+        function showCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            closeModal('cartModal');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const delivery = total >= 499 ? 0 : 50;
+            document.getElementById('checkoutTotal').textContent = `₹${total + delivery}`;
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        // Select Payment Method
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedPaymentMethod = method;
+        }
+
+        // Place Order
+        function placeOrder(event) {
+            event.preventDefault();
+            
+            const orderId = 'ORD' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            const order = {
+                id: orderId,
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                status: 'Processing',
+                paymentMethod: selectedPaymentMethod,
+                date: new Date().toISOString(),
+                tracking: [
+                    {step: 'Order Placed', completed: true, time: new Date().toLocaleString()},
+                    {step: 'Processing', completed: false},
+                    {step: 'Packed', completed: false},
+                    {step: 'Shipped', completed: false},
+                    {step: 'Out for Delivery', completed: false},
+                    {step: 'Delivered', completed: false}
+                ]
+            };
+            
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            cart = [];
+            updateCartCount();
+            closeModal('checkoutModal');
+            
+            alert(`🎉 Order placed successfully!\n\nOrder ID: ${orderId}\n\nYou can track your order anytime.`);
+            
+            // Auto-open tracking
+            setTimeout(() => {
+                document.getElementById('trackingId').value = orderId;
+                trackOrder();
+            }, 500);
+        }
+
+        // Show Track Order
+        function showTrackOrder() {
+            document.getElementById('trackModal').classList.add('active');
+        }
+
+        // Track Order
+        function trackOrder() {
+            const trackingId = document.getElementById('trackingId').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+            
+            if (!trackingId) {
+                alert('Please enter Order ID');
+                return;
+            }
+            
+            const order = orders.find(o => o.id === trackingId);
+            
+            if (!order) {
+                resultDiv.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #ff6b6b;">
+                        <h3>Order not found</h3>
+                        <p>Please check your Order ID and try again.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="order-status">
+                    <h3 style="margin-bottom: 10px;">Order #${order.id}</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Status: <strong>${order.status}</strong></p>
+                    <div class="status-timeline">
+                        ${order.tracking.map(step => `
+                            <div class="status-step ${step.completed ? 'completed' : ''} ${step.step === order.status ? 'active' : ''}">
+                                <strong>${step.step}</strong>
+                                ${step.time ? `<div style="font-size: 13px; color: #666; margin-top: 5px;">${step.time}</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="cancel-order-btn" onclick="cancelOrder('${order.id}')">Cancel Order</button>
+                </div>
+            `;
+        }
+
+        // Cancel Order
+        function cancelOrder(orderId) {
+            if (!confirm('Are you sure you want to cancel this order?')) return;
+            
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'Cancelled';
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Order cancelled successfully');
+                trackOrder();
+            }
+        }
+
+        // Show My Orders
+        function showMyOrders() {
+            const modal = document.getElementById('ordersModal');
+            const ordersList = document.getElementById('ordersList');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<p style="padding: 40px; text-align: center; color: #999;">No orders yet 📦</p>';
+            } else {
+                ordersList.innerHTML = orders.reverse().map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-id">Order #${order.id}</div>
+                                <div style="font-size: 13px; color: #666; margin-top: 5px;">
+                                    ${new Date(order.date).toLocaleDateString('en-IN')}
+                                </div>
+                            </div>
+                            <div>
+                                <div class="order-status-badge ${order.status.toLowerCase()}">
+                                    ${order.status}
+                                </div>
+                                <div style="font-size: 18px; font-weight: bold; color: #2d7a3e; margin-top: 5px;">
+                                    ₹${order.total}
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; color: #666;">
+                            ${order.items.length} item(s) • ${order.paymentMethod.toUpperCase()}
+                        </div>
+                        <button class="track-btn" style="margin-top: 15px;" onclick="trackOrderById('${order.id}')">
+                            Track Order
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            modal.classList.add('active');
+        }
+
+        // Track Order by ID
+        function trackOrderById(orderId) {
+            closeModal('ordersModal');
+            document.getElementById('trackingId').value = orderId;
+            showTrackOrder();
+            trackOrder();
+        }
+
+        // Filter by Category
+        function filterByCategory(category) {
+            document.getElementById('categoryFilter').value = category;
+            applyFilters();
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            const sortBy = document.getElementById('sortFilter').value;
+            
+            let filtered = [...plantsDatabase];
+            
+            // Category filter
+            if (category !== 'all') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            // Price filter
+            if (priceRange !== 'all') {
+                const [min, max] = priceRange.split('-').map(x => x === '+' ? Infinity : parseInt(x));
+                filtered = filtered.filter(p => p.price >= min && (max === undefined || p.price <= max));
+            }
+            
+            // Sort
+            switch(sortBy) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    filtered.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+            
+            displayProducts(filtered);
+        }
+
+        // Search Products
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = plantsDatabase.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.description.toLowerCase().includes(query) ||
+                p.category.toLowerCase().includes(query)
+            );
+            displayProducts(filtered);
+        }
+
+        // Close Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
